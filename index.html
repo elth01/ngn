@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Vertical - Letras Vazadas que Preenchem em Azul</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: black;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Efeito de fundo com grid sutil */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 100, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 100, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        /* Container do menu vertical */
+        .menu-container {
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 20px;
+            padding: 50px 80px;
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            box-shadow: 0 0 60px rgba(0, 100, 255, 0.2);
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            min-width: 400px;
+        }
+
+        /* Lista do menu - VERTICAL */
+        .menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Itens do menu */
+        .menu-item {
+            position: relative;
+            overflow: visible;
+        }
+
+        /* Links do menu */
+        .menu-item a {
+            text-decoration: none;
+            display: block;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        /* Estilo das letras VAZADAS (contorno) */
+        .letter-text {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            display: inline-block;
+            padding: 15px 30px;
+            position: relative;
+            transition: all 0.4s ease;
+            
+            /* Efeito de letra vazada */
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(0, 150, 255, 0.8);
+            text-stroke: 2px rgba(0, 150, 255, 0.8);
+            
+            /* Fundo transparente */
+            background: transparent;
+            
+            /* Animação suave */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Efeito HOVER - as letras se preenchem de azul */
+        .menu-item:hover .letter-text {
+            color: #0088ff;
+            -webkit-text-stroke: 0px transparent;
+            text-stroke: 0px transparent;
+            
+            /* Efeito de brilho azul */
+            text-shadow: 
+                0 0 10px rgba(0, 136, 255, 0.5),
+                0 0 20px rgba(0, 136, 255, 0.3),
+                0 0 30px rgba(0, 136, 255, 0.2);
+            
+            transform: scale(1.05) translateX(10px);
+        }
+
+        /* Efeito de barra lateral que acompanha o preenchimento */
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0088ff, #00ccff);
+            transform: translateY(-50%);
+            transition: width 0.4s ease;
+            border-radius: 2px;
+        }
+
+        .menu-item:hover::before {
+            width: 100%;
+        }
+
+        /* Efeito de brilho no fundo */
+        .menu-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(0, 136, 255, 0.1), 
+                transparent);
+            transition: left 0.6s ease;
+            pointer-events: none;
+            border-radius: 10px;
+        }
+
+        .menu-item:hover::after {
+            left: 100%;
+        }
+
+        /* Fundo do item no hover */
+        .menu-item:hover {
+            background: rgba(0, 136, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        /* Efeito de gota d'água no clique */
+        .menu-item:active .letter-text {
+            transform: scale(0.98);
+        }
+
+        /* Animação de entrada dos itens */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-item {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .menu-item:nth-child(1) { animation-delay: 0.1s; }
+        .menu-item:nth-child(2) { animation-delay: 0.2s; }
+        .menu-item:nth-child(3) { animation-delay: 0.3s; }
+        .menu-item:nth-child(4) { animation-delay: 0.4s; }
+        .menu-item:nth-child(5) { animation-delay: 0.5s; }
+
+        /* Título do menu */
+        .menu-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            border-bottom: 1px solid rgba(0, 136, 255, 0.3);
+            padding-bottom: 20px;
+        }
+
+        .menu-title span {
+            color: #0088ff;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Efeito de neon no container */
+        @keyframes neonPulse {
+            0%, 100% {
+                border-color: rgba(0, 136, 255, 0.3);
+                box-shadow: 0 0 20px rgba(0, 136, 255, 0.1);
+            }
+            50% {
+                border-color: rgba(0, 136, 255, 0.6);
+                box-shadow: 0 0 30px rgba(0, 136, 255, 0.2);
+            }
+        }
+
+        .menu-container {
+            animation: neonPulse 3s ease-in-out infinite;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .menu-container {
+                padding: 30px 40px;
+                min-width: 300px;
+            }
+            
+            .menu {
+                gap: 15px;
+            }
+            
+            .letter-text {
+                font-size: 32px !important;
+                padding: 10px 20px !important;
+            }
+            
+            .menu-item:hover .letter-text {
+                transform: scale(1.02) translateX(5px) !important;
+            }
+        }
+
+        /* Tooltip sutil */
+        .menu-item {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <div class="menu-title">
+            <span>✦ MENU INTERATIVO ✦</span>
+        </div>
+        <ul class="menu">
+            <li class="menu-item">
+                <a href="#">
+                    <span class="letter-text">INÍCIO</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#">
+                    <span class="letter-text">SOBRE</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#">
+                    <span class="letter-text">SERVIÇOS</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#">
+                    <span class="letter-text">PORTFÓLIO</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#">
+                    <span class="letter-text">CONTATO</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <style>
+        /* Efeito adicional: cursor personalizado */
+        .menu-item:hover {
+            cursor: pointer;
+        }
+        
+        /* Animação de preenchimento suave */
+        .letter-text {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</body>
+</html>
